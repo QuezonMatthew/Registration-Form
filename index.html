@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Member Registration - Grayscale Edition</title>
+    <title>Registration Form</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -14,7 +14,7 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: #e0e0e0; /* Light gray background */
+            background: #e0e0e0; 
             font-family: 'Segoe UI', Tahoma, sans-serif;
         }
 
@@ -28,7 +28,7 @@
             border: 1px solid #bcbcbc;
         }
 
-        /* The Left Branding Side - Now Gray */
+        /* The Left Branding Side - Updated Text */
         .brand-side {
             flex: 1;
             background: #333333; /* Dark Charcoal Gray */
@@ -40,10 +40,12 @@
         }
 
         .brand-side h1 { 
-            font-size: 2.2rem; 
-            margin-bottom: 20px; 
+            font-size: 2.5rem; 
+            margin: 0;
             border-left: 4px solid #888; 
             padding-left: 15px; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         /* The Right Form Side */
@@ -67,7 +69,7 @@
             position: absolute;
             left: 12px;
             top: 12px;
-            color: #555; /* Gray icons */
+            color: #555; 
         }
 
         input, select, textarea {
@@ -79,13 +81,6 @@
             background-color: #fafafa;
         }
 
-        input:focus {
-            outline: none;
-            border-color: #666; /* Darker gray focus */
-            background-color: #fff;
-        }
-
-        /* Formal Gray Button */
         .submit-btn {
             width: 100%;
             padding: 15px;
@@ -96,11 +91,6 @@
             font-weight: bold;
             cursor: pointer;
             margin-top: 10px;
-            transition: 0.3s;
-        }
-
-        .submit-btn:hover {
-            background: #222;
         }
 
         .error-msg { 
@@ -108,19 +98,6 @@
             font-size: 13px; 
             text-align: center; 
             margin-top: 10px; 
-            font-weight: bold;
-        }
-
-        .checkbox-group {
-            font-size: 0.85rem;
-            color: #444;
-            margin-bottom: 10px;
-        }
-
-        /* Responsive stack for mobile */
-        @media (max-width: 768px) {
-            .split-card { flex-direction: column; width: 95%; }
-            .brand-side { padding: 20px; text-align: center; }
         }
     </style>
 </head>
@@ -128,9 +105,8 @@
 
     <div class="split-card">
         <div class="brand-side">
-            <h1>Official<br>Portal</h1>
-            <p>Registration for the 2026 Academic Practice Set.</p>
-        </div>
+            <h1>Registration<br>Form</h1>
+            </div>
 
         <div class="form-side">
             <form id="formalRegForm">
@@ -197,8 +173,8 @@
                     </div>
                 </div>
 
-                <div class="checkbox-group">
-                    <label><input type="checkbox" required> I agree to the terms.</label>
+                <div style="font-size: 0.85rem; color: #444; margin-bottom: 10px;">
+                    <label><input type="checkbox" required> I agree to the terms & conditions.</label>
                 </div>
 
                 <button type="submit" class="submit-btn">SUBMIT FORM</button>
@@ -208,26 +184,24 @@
     </div>
 
     <script>
-        // FORM VALIDATION LOGIC
         document.getElementById('formalRegForm').addEventListener('submit', function(e) {
             const err = document.getElementById('errorDisplay');
             const firstName = document.getElementById('fName').value;
             const pass1 = document.getElementById('p1').value;
             const pass2 = document.getElementById('p2').value;
 
-            err.innerText = ""; // Clear errors
+            err.innerText = ""; 
 
-            // Regex: Letters only for First Name
+            // Requirement: First_Name only letters should be accepted
             if (!/^[A-Za-z\s]+$/.test(firstName)) {
                 e.preventDefault();
-                err.innerText = "Validation Error: First Name must contain only letters.";
+                err.innerText = "First Name must contain only letters.";
                 return;
             }
 
-            // Password Match Check
             if (pass1 !== pass2) {
                 e.preventDefault();
-                err.innerText = "Validation Error: Passwords do not match.";
+                err.innerText = "Passwords do not match.";
                 return;
             }
         });
