@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Registration - Grayscale Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Centering the card on the screen */
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #e0e0e0; /* Light gray background */
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        .split-card {
+            display: flex;
+            width: 850px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+            border: 1px solid #bcbcbc;
+        }
+
+        /* The Left Branding Side - Now Gray */
+        .brand-side {
+            flex: 1;
+            background: #333333; /* Dark Charcoal Gray */
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-side h1 { 
+            font-size: 2.2rem; 
+            margin-bottom: 20px; 
+            border-left: 4px solid #888; 
+            padding-left: 15px; 
+        }
+
+        /* The Right Form Side */
+        .form-side {
+            flex: 1.5;
+            padding: 35px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .input-box {
+            position: relative;
+            flex: 1;
+        }
+
+        .input-box i {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            color: #555; /* Gray icons */
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 10px 10px 38px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            background-color: #fafafa;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #666; /* Darker gray focus */
+            background-color: #fff;
+        }
+
+        /* Formal Gray Button */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #444; 
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #222;
+        }
+
+        .error-msg { 
+            color: #b30000; 
+            font-size: 13px; 
+            text-align: center; 
+            margin-top: 10px; 
+            font-weight: bold;
+        }
+
+        .checkbox-group {
+            font-size: 0.85rem;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive stack for mobile */
+        @media (max-width: 768px) {
+            .split-card { flex-direction: column; width: 95%; }
+            .brand-side { padding: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="split-card">
+        <div class="brand-side">
+            <h1>Official<br>Portal</h1>
+            <p>Registration for the 2026 Academic Practice Set.</p>
+        </div>
+
+        <div class="form-side">
+            <form id="formalRegForm">
+                <div class="input-row">
+                    <div class="input-box">
+                        <i class="fa fa-user"></i>
+                        <input type="text" id="fName" placeholder="First Name" required>
+                    </div>
+                    <div class="input-box">
+                        <i class="fa fa-user"></i>
+                        <input type="text" id="lName" placeholder="Last Name" required>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-box">
+                        <i class="fa fa-at"></i>
+                        <input type="text" id="user" placeholder="Username" required>
+                    </div>
+                    <div class="input-box">
+                        <i class="fa fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Email" required>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-box">
+                        <i class="fa fa-briefcase"></i>
+                        <input type="text" id="company" placeholder="Company Name">
+                    </div>
+                    <div class="input-box">
+                        <i class="fa fa-phone"></i>
+                        <input type="tel" id="phone" placeholder="Phone Number">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-box">
+                        <select id="gender">
+                            <option value="">Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="input-box">
+                        <i class="fa fa-calendar"></i>
+                        <input type="text" id="dob" placeholder="DOB (DD/MM/YY)">
+                    </div>
+                </div>
+
+                <div class="input-box" style="margin-bottom:15px;">
+                    <i class="fa fa-map-marker-alt"></i>
+                    <textarea id="addr" placeholder="Home Address" rows="1"></textarea>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-box">
+                        <i class="fa fa-lock"></i>
+                        <input type="password" id="p1" placeholder="Password" required>
+                    </div>
+                    <div class="input-box">
+                        <i class="fa fa-lock"></i>
+                        <input type="password" id="p2" placeholder="Confirm" required>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <label><input type="checkbox" required> I agree to the terms.</label>
+                </div>
+
+                <button type="submit" class="submit-btn">SUBMIT FORM</button>
+                <div id="errorDisplay" class="error-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // FORM VALIDATION LOGIC
+        document.getElementById('formalRegForm').addEventListener('submit', function(e) {
+            const err = document.getElementById('errorDisplay');
+            const firstName = document.getElementById('fName').value;
+            const pass1 = document.getElementById('p1').value;
+            const pass2 = document.getElementById('p2').value;
+
+            err.innerText = ""; // Clear errors
+
+            // Regex: Letters only for First Name
+            if (!/^[A-Za-z\s]+$/.test(firstName)) {
+                e.preventDefault();
+                err.innerText = "Validation Error: First Name must contain only letters.";
+                return;
+            }
+
+            // Password Match Check
+            if (pass1 !== pass2) {
+                e.preventDefault();
+                err.innerText = "Validation Error: Passwords do not match.";
+                return;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #e9ecef;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.split-card {
+    display: flex;
+    width: 850px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    overflow: hidden; /* Clips the corners */
+}
+
+/* The Left Side (Blue Branding) */
+.brand-side {
+    flex: 1;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-side h1 { font-size: 2.5rem; margin-bottom: 20px; border-left: 5px solid white; padding-left: 15px; }
+.brand-side p { opacity: 0.8; line-height: 1.6; }
+
+/* The Right Side (White Form) */
+.form-side {
+    flex: 1.5;
+    padding: 40px;
+}
+
+.input-row { display: flex; gap: 15px; margin-bottom: 15px; }
+
+.input-box { position: relative; flex: 1; }
+.input-box.full { margin-bottom: 15px; }
+
+.input-box i { position: absolute; left: 12px; top: 12px; color: #007bff; }
+
+.input-box input, select {
+    width: 100%;
+    padding: 12px 12px 12px 38px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.input-box input:focus { border-color: #007bff; outline: none; box-shadow: 0 0 5px rgba(0,123,255,0.2); }
+
+.check-container { margin: 20px 0; font-size: 0.9rem; color: #6c757d; }
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.submit-btn:hover { background: #0056b3; }
+
+.error-msg { color: #dc3545; font-size: 0.85rem; margin-bottom: 10px; text-align: center; }
+
+/* Responsive: Stack columns on small screens */
+@media (max-width: 768px) {
+    .split-card { flex-direction: column; width: 95%; margin: 20px; }
+    .brand-side { padding: 30px; text-align: center; }
+    .brand-side h1 { border-left: none; padding-left: 0; }
+}
